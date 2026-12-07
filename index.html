@@ -18,6 +18,7 @@
     --ink:#000000;
     --mono:'Tinos', 'Times New Roman', Times, serif;   /* serif para toda la web */
     --t:160ms cubic-bezier(.2,.7,.2,1);
+    --k:1;              /* escala del texto: 1 a 1440 px de ancho, baja hasta .8 en pantallas más pequeñas (lo ajusta el JS) */
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html,body{height:100%}
@@ -56,7 +57,7 @@
     right:clamp(20px,3vw,40px); display:grid;
     grid-template-columns:max-content 31ch max-content max-content;
     column-gap:clamp(22px,3.6vw,56px); row-gap:18px;
-    font-size:12.5px; line-height:1.22; letter-spacing:-.005em; transition:color 260ms ease}
+    font-size:calc(12.5px * var(--k,1)); line-height:1.22; letter-spacing:-.005em; transition:color 260ms ease}
   .mrow{display:grid; grid-template-columns:3.6ch auto; column-gap:.9em; align-items:baseline}
   .ab{opacity:.42; font-size:.92em; letter-spacing:0}
   .mc1 .mrow:first-child span:last-child{font-weight:700}
@@ -71,12 +72,12 @@
   body.reel-on #landing .reel{opacity:1; visibility:visible}
     .reel video{position:absolute; inset:0; width:100%; height:100%; height:100dvh; object-fit:cover}
   .reel-tag{position:absolute; left:0; right:0; bottom:30px; text-align:center;
-    mix-blend-mode:difference; color:#fff; font-size:12px; letter-spacing:.01em; font-style:italic}
+    mix-blend-mode:difference; color:#fff; font-size:calc(12px * var(--k,1)); letter-spacing:.01em; font-style:italic}
 
   /* contact : una sola línea a media pantalla, estilo masthead */
   #contact .cline{position:absolute; left:clamp(20px,3vw,40px); right:clamp(20px,3vw,40px);
     top:50%; transform:translateY(-50%); display:flex; flex-wrap:wrap; align-items:baseline;
-    column-gap:clamp(22px,3.2vw,48px); row-gap:8px; font-size:12.5px; line-height:1.22; letter-spacing:-.005em}
+    column-gap:clamp(22px,3.2vw,48px); row-gap:8px; font-size:calc(12.5px * var(--k,1)); line-height:1.22; letter-spacing:-.005em}
   #contact .ci{white-space:nowrap}
   #contact .ci .ab{font-style:italic; margin-right:.7em}
   #contact .ci.nm{font-weight:700}
@@ -106,12 +107,12 @@
   #work.m-open #tap{display:block}
   #work.m-open .wk{pointer-events:none}
   #mclose{position:absolute; z-index:6; top:clamp(22px,3.4vh,36px); left:clamp(20px,3vw,40px); display:none; padding:6px 10px 10px 0;
-    color:#fff; text-decoration:none; font-size:12.5px; text-shadow:0 1px 8px rgba(0,0,0,.4)}
+    color:#fff; text-decoration:none; font-size:calc(12.5px * var(--k,1)); text-shadow:0 1px 8px rgba(0,0,0,.4)}
   #work.m-open #mclose{display:block}
-  #pinfo .ph{display:none; font-size:11px; font-style:italic; opacity:.85; margin-top:6px}
+  #pinfo .ph{display:none; font-size:calc(11px * var(--k,1)); font-style:italic; opacity:.85; margin-top:6px}
   #work.m-open #pinfo .ph{display:block}
-  #pinfo .pt{font-size:13px; font-weight:600}
-  #pinfo .ps{font-size:11px; letter-spacing:.01em; opacity:.9; margin-top:4px; font-style:italic}
+  #pinfo .pt{font-size:calc(13px * var(--k,1)); font-weight:600}
+  #pinfo .ps{font-size:calc(11px * var(--k,1)); letter-spacing:.01em; opacity:.9; margin-top:4px; font-style:italic}
 
   .wk{position:absolute; inset:0; z-index:2; padding:clamp(20px,3.2vw,40px);
       display:flex; flex-direction:column; justify-content:space-between; transition:opacity 200ms ease}
@@ -119,8 +120,8 @@
   .wk-bottom{display:flex; flex-direction:column; gap:12px; align-items:flex-start}
 
   .wk-head{color:#000; display:flex; gap:18px; align-items:baseline}
-  .wk-head .nm{font-size:14px; font-weight:700; letter-spacing:.02em; text-decoration:none; color:#000}
-  .wk-head .sub{font-size:10px; letter-spacing:.04em; opacity:.55}
+  .wk-head .nm{font-size:calc(14px * var(--k,1)); font-weight:700; letter-spacing:.02em; text-decoration:none; color:#000}
+  .wk-head .sub{font-size:calc(10px * var(--k,1)); letter-spacing:.04em; opacity:.55}
 
   /* contact-sheet: una fila en desktop, dos en tablet, 4 columnas en móvil (--n lo pone el JS) */
   .sheet{display:grid; grid-template-columns:repeat(var(--n,12),minmax(0,1fr)); gap:clamp(10px,1.4vw,18px);
@@ -128,26 +129,83 @@
   @media (max-width:1100px){ .sheet{grid-template-columns:repeat(var(--half,6),minmax(0,1fr)); max-width:calc(var(--half,6) * 104px + (var(--half,6) - 1) * 14px)} }
   @media (max-width:560px){ .sheet{grid-template-columns:repeat(4,minmax(0,1fr))} }
   .thumb{display:flex; flex-direction:column; gap:5px; text-decoration:none}
-  .thumb .no{font-size:9px; letter-spacing:.02em; color:#000; opacity:.6}
+  .thumb .no{font-size:calc(9px * var(--k,1)); letter-spacing:.02em; color:#000; opacity:.6}
   .thumb .box{
     width:100%; aspect-ratio:4/3; overflow:hidden;
     background:#ddd; border:1px solid rgba(0,0,0,.25); position:relative;
   }
   .thumb .box video{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
 
-  .caption{color:#000; font-size:11px; letter-spacing:0; opacity:.55; max-width:60ch; font-style:italic}
+  .caption{color:#000; font-size:calc(11px * var(--k,1)); letter-spacing:0; opacity:.55; max-width:60ch; font-style:italic}
 
   /* project index — black, pinned bottom-left */
   .index{color:#000; display:flex; flex-direction:column; max-width:660px; width:100%}
-  .ix{display:grid; grid-template-columns:3ch minmax(0,52ch) auto; gap:16px; font-size:11px; align-items:baseline;
+  .ix{display:grid; grid-template-columns:3ch minmax(0,52ch) auto; gap:16px; font-size:calc(11px * var(--k,1)); align-items:baseline;
       padding:1px 0; line-height:1.25; text-decoration:none; color:#000}
   .ix:hover .xt{font-style:italic}
-  .ix .xn{font-size:11px; letter-spacing:0; opacity:.4}
-  .ix .xt{font-size:11px; letter-spacing:.01em}
-  .ix .xy{font-size:9.5px; letter-spacing:.03em; opacity:.45; font-style:italic; text-align:left; white-space:nowrap}
+  .ix .xn{font-size:calc(11px * var(--k,1)); letter-spacing:0; opacity:.4}
+  .ix .xt{font-size:calc(11px * var(--k,1)); letter-spacing:.01em}
+  .ix .xy{font-size:calc(9.5px * var(--k,1)); letter-spacing:.03em; opacity:.45; font-style:italic; text-align:left; white-space:nowrap}
 
-  .wk-info{color:#000; opacity:.55; font-size:10px; letter-spacing:.04em; text-decoration:none}
+  .wk-info{color:#000; opacity:.55; font-size:calc(10px * var(--k,1)); letter-spacing:.04em; text-decoration:none}
   .wk-info:hover{opacity:1; font-style:italic}
+
+  /* ---------- WORK : selector Movie · Photo ---------- */
+  .modes{font-size:calc(12.5px * var(--k,1)); display:flex; gap:.45em; align-items:baseline}
+  .modes a{color:#000; text-decoration:none; opacity:.38}
+  .modes a.on{opacity:1}
+  .modes a:hover{font-style:italic; opacity:1}
+  .modes .sep{opacity:.3}
+  #work[data-mode="photo"] .wk, #work[data-mode="photo"] #stage, #work[data-mode="photo"] #scrim,
+  #work[data-mode="photo"] #pinfo{display:none}
+  #work[data-mode="movie"] #ph{display:none}
+
+  /* ---------- WORK : PHOTO (contact sheet a la derecha, preview a la izquierda) ---------- */
+  #ph{position:absolute; inset:0; z-index:2; --pad:clamp(20px,3.2vw,40px); --top:calc(var(--pad) + 46px)}
+  #ph .wk-head{position:absolute; top:var(--pad); left:var(--pad)}
+  #phGrid{position:absolute; left:50%; right:var(--pad); top:var(--top); bottom:var(--pad);
+    display:grid; gap:6px; align-content:start; justify-content:end}
+  .pht{display:block; aspect-ratio:4/5; overflow:hidden; background:#eee; position:relative}
+  .pht img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block;
+    filter:grayscale(1) contrast(1.04)}
+  #ph.dim .pht{opacity:.22}
+  #ph.dim .pht.hl{opacity:1}
+  #phPrev{position:absolute; left:var(--pad); top:var(--top); right:calc(50% + var(--pad)); bottom:var(--prevBottom,260px);
+    pointer-events:none}
+  #phPrev img{width:100%; height:100%; object-fit:contain; object-position:left top; display:block; visibility:hidden}
+  #phPrev.on img{visibility:visible}            /* aparece sin fade ni zoom */
+  #ph .ph-bottom{position:absolute; left:var(--pad); bottom:var(--pad); width:calc(50% - 2 * var(--pad));
+    display:flex; flex-direction:column; gap:12px; align-items:flex-start}
+  #ph .index{max-width:none}
+  #ph .ix.on .xt{font-style:italic}
+  #ph .ix .xy{white-space:nowrap}
+
+  /* proyecto abierto: tira horizontal en grande */
+  #phProj{position:absolute; inset:0; display:none; background:var(--paper)}
+  #ph.proj #phProj{display:block}
+  #ph.proj #phGrid, #ph.proj #phPrev, #ph.proj .ph-bottom{display:none}
+  #ph.proj .wk-head{z-index:3}
+  #phStrip{position:absolute; left:0; right:0; top:var(--top); bottom:calc(var(--pad) + 40px);
+    display:flex; gap:14px; overflow-x:auto; overflow-y:hidden; padding:0 var(--pad);
+    scrollbar-width:none; overscroll-behavior-x:contain}
+  #phStrip::-webkit-scrollbar{display:none}
+  #phStrip img{height:100%; width:auto; flex:0 0 auto; display:block; background:#eee; min-width:40px}
+  .pp-bar{position:absolute; left:var(--pad); bottom:var(--pad); display:flex; gap:18px; align-items:baseline;
+    font-size:calc(11px * var(--k,1)); color:#000}
+  .pp-bar a{color:#000; text-decoration:none; font-size:calc(12.5px * var(--k,1))}
+  .pp-bar a:hover{font-style:italic}
+  .pp-bar .pp-ty{font-style:italic; opacity:.45; font-size:calc(9.5px * var(--k,1)); letter-spacing:.03em}
+  .pp-bar .pp-n{opacity:.4}
+  .pp-nav{position:absolute; right:var(--pad); bottom:var(--pad); display:flex; gap:calc(14px * var(--k,1)); line-height:1}
+  .pp-nav a{color:#000; text-decoration:none; font-size:calc(16px * var(--k,1)); padding:2px 4px}
+  .pp-nav a:hover{font-style:italic}
+  .pp-nav a.off{opacity:.2; pointer-events:none}
+  @media (max-width:760px){                     /* provisional hasta hacer el responsive */
+    #ph{overflow-y:auto}
+    #phGrid{position:static; margin:var(--top) var(--pad) 0; grid-template-columns:repeat(8,minmax(0,1fr)); justify-content:stretch; gap:4px}
+    #phPrev{display:none}
+    #ph .ph-bottom{position:static; width:auto; margin:28px var(--pad) var(--pad)}
+  }
 
   /* ---------- DRAWING CURSOR + PERMANENT INK ---------- */
   #ink,#cursor{position:fixed; inset:0; pointer-events:none; mix-blend-mode:difference}
@@ -155,7 +213,7 @@
   #cursor{z-index:9999}
   #clr{position:fixed; top:clamp(22px,3.4vh,36px); right:clamp(20px,3vw,40px); z-index:10000; line-height:1.22;
     mix-blend-mode:difference; color:#fff; text-decoration:none;
-    font-family:var(--mono); font-size:12.5px; letter-spacing:.02em; padding:0}
+    font-family:var(--mono); font-size:calc(12.5px * var(--k,1)); letter-spacing:.02em; padding:0}
   #clr:hover{font-style:italic}
   @media (pointer:coarse){ #ink,#cursor,#clr{display:none} }
 
@@ -197,6 +255,7 @@
       <div class="wk-top">
         <div class="wk-head">
           <a href="#" class="nm" data-go="landing">ATÓMICO!</a>
+          <nav class="modes"><a href="#" data-mode="movie">Movie</a><span class="sep">·</span><a href="#" data-mode="photo">Photo</a></nav>
         </div>
         <div class="sheet" id="sheet"></div>
         <div class="caption">hover to preview, click to watch.</div>
@@ -209,6 +268,25 @@
     <div id="pinfo"><div class="pt"></div><div class="ps"></div><div class="ph">tap again to watch</div></div>
     <div id="tap"></div>
     <a href="#" id="mclose">← Back</a>
+
+    <!-- PHOTO -->
+    <div id="ph">
+      <div class="wk-head">
+        <a href="#" class="nm" data-go="landing">ATÓMICO!</a>
+        <nav class="modes"><a href="#" data-mode="movie">Movie</a><span class="sep">·</span><a href="#" data-mode="photo">Photo</a></nav>
+      </div>
+      <div id="phPrev"><img id="phPrevImg" alt=""></div>
+      <div id="phGrid"></div>
+      <div class="ph-bottom">
+        <div class="index" id="phIndex"></div>
+        <a href="#" class="wk-info" data-go="contact">INFO →</a>
+      </div>
+      <div id="phProj">
+        <div id="phStrip"></div>
+        <div class="pp-bar"><a href="#" id="phBack">← Back</a><span class="pp-t"></span><span class="pp-ty"></span><span class="pp-n"></span></div>
+        <div class="pp-nav"><a href="#" id="ppPrev" aria-label="Anterior">‹</a><a href="#" id="ppNext" aria-label="Siguiente">›</a></div>
+      </div>
+    </div>
   </section>
 
   <!-- ===================== CONTACT ===================== -->
@@ -398,6 +476,154 @@ function primeThumbs(){
     v.src=v.dataset.src+'#t='+(v.dataset.poster!==undefined ? Math.max(parseFloat(v.dataset.poster),0.05) : 0.6); v.load();  // #t: iOS pinta el fotograma
   });
 }
+
+const PHOTO_PROJECTS = [{"n": "01","title": "VESTOPAZZO — Bodegón","type": "","keys": ["53986315/original_a120a1748a412c1eecf507dea5686b33.jpg"]},{"n": "02","title": "MISS ICONICA — Sita Abellan x MissBashfull","type": "MUSIC VIDEO","keys": ["53986309/original_0d27e1c8ea32765b098ec0107736e9d8.jpg","53986307/original_d0ab81d33d83d07f185bdbd5057a5f35.jpg","53986311/original_fa3a195e514a56983776a3fa86f275eb.jpg","53986306/original_6a10964c8bd41cad6d2981a3f41e046b.jpg","53986312/original_2a0edcfda1ff9bf0cafe7a0ad7d0d7cd.jpg","53986308/original_685a7afbda03958caec7ae3821e6371b.jpg","53986310/original_b63f9fb114f774c288605bc7d1c2aacb.jpg"]},{"n": "03","title": "CAMP","type": "EDITORIAL","keys": ["53986302/original_76d756d2c4e7b259111f103f3e110fd0.jpg","53986301/original_dd6754f29c5edf36063cc56d97e65de7.jpg","53986297/original_4f27b824a66a2ba3dd507856deeac97b.jpg","53986298/original_8a7abca652dbea70a14ca22ecf0118d0.jpg","53986300/original_c6cda43438d96613d5a6208cf892d548.jpg","53986299/original_35d9468613a05765ac70cb9bc2da669f.jpg","53986296/original_1a7734a770cf2c9652dc403697e077e6.jpg","53986294/original_c188caca67f81fcac6bf37b52d9df825.jpg","53986293/original_94ad32b8edaa5423c648fa5add3487f4.jpg","53986292/original_a752234483e1218ec9aec59609d09a7b.jpg","53986295/original_6a8a5f47ed650dd902505c23341b83e1.jpg"]},{"n": "04","title": "STMZ x ATÓMICO!","type": "EDITORIAL","keys": ["53986287/original_9339fcea60bed651a4e70a80e8bde22b.jpg","53986286/original_875459a2081803a85e0b346748ee76a9.jpg","53986288/original_e2613c2176738e3ad6f9ee2ea67fe0f8.jpg"]},{"n": "05","title": "OUINETA x TAPAS MAGAZINE","type": "EDITORIAL","keys": ["53986274/original_d881839cf1ce5b971f0a0fca5e25bcc0.jpg","53986278/original_bd20cd4838450f822a82a7f217e945fd.jpg","53986277/original_e519718f91bd4dbf12128738bee2eefe.jpg","53986275/original_baef7825f0678f5b76379866bd639a28.jpg"]},{"n": "06","title": "LA ESPAÑOLA — Naiara","type": "ALBUM COVER","keys": ["53986266/original_951b1d7f7248eb19102a0e74802bb8cd.jpg","53986268/original_5eaece0f5374e7ae5bdcfdca4ab2b50b.jpg"]},{"n": "07","title": "FCB x NIKE — 3rd Kit","type": "CAMPAIGN","keys": ["53986238/original_2150265a9b1a4db7e60e7aed00ed8152.jpg","53986240/original_49c9505b05b80544b6ec71c3405e0254.jpg","53986239/original_6106f735173a48c8c074cb4c998f6798.jpg"]},{"n": "08","title": "MISHA","type": "TEST","keys": ["53986232/original_51b48caf21b07d78bd7b5c6538c2fb91.jpg","53986228/original_169b1e3b781a701e213e68915b8929cc.jpg","53986231/original_fbd888e54a48f28cc33c6b297b3fcc4e.jpg","53986227/original_04d43bca23162519a992dd18d6ce61a9.jpg","53986230/original_a857054e86853bce5b2650181999915a.jpg","53986229/original_570fb86e09fa2d2d0e05cc028ff01f22.jpg"]},{"n": "09","title": "ME IBIZA","type": "CAMPAIGN","keys": ["53986057/original_815221bafd778e843acf7b7994dcfd47.jpg","53986065/original_a125c752527f41ced432fffc1db3efa6.jpg","53986064/original_2b1b5a528c3f812049d411ad214c9332.jpg","53986066/original_850f92c8eed2f829c1f6da2c53bb95fa.jpg","53986062/original_af629918ef30ee1ce7fa4024eec6aad0.jpg","53986059/original_f9036f3e5cb9da3a13925211507c868b.jpg","53986060/original_79ebc47a23fda63417ae459031139a66.jpg","53986056/original_52dede613f6af70f9ed4b07b98d2f9d3.jpg","53986067/original_8fb69cd34f6502d598f75238036c2dab.jpg","53986061/original_7a37127b7b93e0ab9a47d1f2b43ed3e0.jpg","53986068/original_d0c38d082cf95399f53ba212fe6d44ab.jpg","53986058/original_89f660218103a04cfb5299e6231f9403.jpg","53986063/original_3338a67cd9d9a272669fd6f74a142da5.jpg"]},{"n": "10","title": "TOTS A LA TAULA","type": "CAMPAIGN","keys": ["53986028/original_e28acd2feaed9b2a4a1b951097318c6e.jpg","53986030/original_e2ebcc564d610969f23c8a342591f5a5.jpg","53986026/original_51a71dcf255bf750f6fd21177cf728f6.jpg","53986027/original_49da84240cf848a47fdd24281ce4bf6e.jpg"]},{"n": "11","title": "MARIA ARNAL — \"TicTac\"","type": "MUSIC VIDEO","keys": ["53986024/original_f585099aa646cd79863ef481af412ae2.jpg"]},{"n": "12","title": "GNG.LA — Mesh Drop","type": "CAMPAIGN","keys": ["53986003/original_efa6230c5da80da2b250ccb64a6a7838.jpg","53986007/original_1e2ac22d6e53e1187d92e63f5a835566.jpg","53986008/original_940daf79973c87625df2ef3cb6baa9d5.jpg","53986006/original_e725d7d02da51dc04c5476fae62de79d.jpg","53986012/original_a16bc4008a64660cffea806347cc725a.jpg","53986005/original_2b511df4701aaf839d7cf73dda9dc5e6.jpg","53986002/original_67625107011ef6e98f3e12e0d6ade552.jpg","53986011/original_37f5c5eec5013cd595a8e1c0d8963749.jpg","53986010/original_9173da9c10d1d555821e3a1eb80f2ba7.jpg","53986009/original_188be8505d468479bbad7521d2d2cba1.jpg","53986004/original_38c2c8d47f4b7bbf690a87af194e8bfd.jpg"]},{"n": "13","title": "GNG.LA — FW26","type": "CAMPAIGN","keys": ["53985994/original_cd442ebc186c1093e9a084786b38eb64.jpg","53985997/original_fb2820eba4f292841da3fa1c3599d9ca.jpg","53985996/original_1129eb3273ee33de9196d1ebed748c4d.jpg","53985990/original_9d36d859a9b6961b052ad83ae41cfafd.jpg","53985989/original_9fd3bad0a7b8214845b19c8a8145d2ab.jpg","53985993/original_89932fe86ea6f7d39fea5c3237a2dfc8.jpg","53985998/original_45119e0338e8307b942f169a0a20a7aa.jpg","53985999/original_932b963f728e55fd973f3f4f126d5300.jpg","53985988/original_9c17618e05f9e29601bcb973405028cd.jpg","53985992/original_91c0ebf0bab8701e8181232611e7cae4.jpg","53985991/original_fa70afc3515c4b76c247bd0b968d7f1a.jpg","53985995/original_17a59054ef7de469e31ef2a89486836a.jpg"]},{"n": "14","title": "CASTAWAY","type": "EDITORIAL","keys": ["53985933/original_f7f51065e25ccb43aefd47c5248a807b.jpg","53985935/original_6c6eba8eff8cf891bb622bb1d17c15f0.jpg","53985932/original_b9adf5cdd495c0e1e98e00a374b54836.jpg","53985931/original_a3999d170f52bbea209359c343f83810.jpg","53985934/original_cacaecb18951007705c337b3d80a71e7.jpg","53985936/original_a584663fc7b1c4ad4efd99bb422d262f.jpg"]},{"n": "15","title": "DECÉS","type": "EDITORIAL","keys": ["53985919/original_18e36101b4acb584ae1f71f5b1dd6ba6.jpg","53985922/original_fbaf528c9139453b0cb278a77463e164.jpg","53985921/original_13b1415d1165a57c9fc5286779a082fa.jpg","53985924/original_884f197e6d0b079e574906dfba1b4d6c.jpg","53985925/original_6768850da29bcef3de235a87cd83c210.jpg","53985918/original_4cb00bca2939ea750193bf7c174f4f49.jpg","53985923/original_b1409e49efed3c9666e2054fc32e2646.jpg","53985913/original_2077d192e544b61a77a57b005808d4d2.jpg","53985916/original_7eaa9e695816fb9dd6c57e78918d44d9.jpg","53985915/original_df741f60f8cae8f2f30e620b7ad26217.jpg","53985917/original_8f5b055984a0a036c6235d2843559d35.jpg","53985920/original_38adb7179fd1d170a4a28ba1075c0189.jpg","53985914/original_5f996516cbb02d8fd2d15a3af4b85476.jpg"]},{"n": "16","title": "EUS x MÓNACO","type": "EDITORIAL","keys": ["53985910/original_42c15666b1ff1587d9e1145cc79c895a.jpg","53985895/original_b39300a4b580a0eb6819c4b85794d4ac.jpg","53985906/original_564100662814cec8601536427e49816e.jpg","53985907/original_8cc84d15e708ad81ace4949b8e348515.jpg","53985904/original_cd8496ad722aa0861a77dfd0ce3a2ebb.jpg","53985897/original_e4454102bb7a8b0d3650e6e0cdf35200.jpg","53985899/original_18ecabf18b48fe2a60fb52c930eb5645.jpg","53985900/original_0853213e1e488cc450c4181230060477.jpg","53985896/original_ddc06d018055629530d69fabdbbd12b3.jpg","53985905/original_5d2198f19dbce83b55d52aa15631e342.jpg","53985903/original_b2ac675a33bed8fbce5db121607a5c62.jpg","53985902/original_99e34b3d442e3ca33efebe0bfd4734c3.jpg","53985908/original_bc4f3349f9788850f3eba9dfe2c90ee9.jpg","53985894/original_d1a9dc2ed9b4504309b54eb4f2b116b5.jpg","53985898/original_2ac022241e8654558ac1e93f4ddeaca6.jpg","53985909/original_7ddd81cb42d3327ec806318926decbe6.jpg"]},{"n": "17","title": "A.CHAL x HIGHXTAR","type": "ISSUE #05","keys": ["53985871/original_8ad9afe1deecf5f22c58310c3c069cf6.jpg","53985870/original_945e05fc88c7c59b2ab2f53922019d94.jpg","53985864/original_97d7cc30987525ddde2e00a7c30eeae2.jpg","53985865/original_3b234e195f44ed10f4e20fb60cb45f75.jpg","53985869/original_f69a39dc7a421f204b90b280fccf60da.jpg","53985861/original_f03ae0796be5657fe06258555237b114.jpg","53985867/original_e5c9d34121e6b41b3ffca5b8958abc6a.jpg","53985866/original_9668bfa97825e36ba167c7eef353d7fa.jpg","53985863/original_21d26c1e73371648c6f9197951943fcd.jpg","53985868/original_64ec085c3641dc97d703987a7f9518b7.jpg","53985862/original_21fa8cb88e1d893c1216d715ae68768c.jpg"]}];
+
+/* ---------- ESCALA DEL TEXTO SEGÚN EL ANCHO ---------- */
+function setScale(){ const w=innerWidth; const k = w<=760 ? 1 : Math.min(1, Math.max(.8, w/1440));
+  document.documentElement.style.setProperty('--k', k.toFixed(3)); }
+setScale(); addEventListener('resize',setScale);
+
+/* ---------- WORK : MOVIE / PHOTO ---------- */
+const ph=document.getElementById('ph');
+const phGrid=document.getElementById('phGrid');
+const phIndex=document.getElementById('phIndex');
+const phPrev=document.getElementById('phPrev');
+const phPrevImg=document.getElementById('phPrevImg');
+const phStrip=document.getElementById('phStrip');
+const ppT=document.querySelector('.pp-t'), ppTy=document.querySelector('.pp-ty'), ppN=document.querySelector('.pp-n');
+const arena=(key,w)=>'https://images.are.na/'+btoa(JSON.stringify({bucket:'arena_images',key,
+  edits:{resize:{width:w,height:w,fit:'inside',withoutEnlargement:true},webp:{quality:80},jpeg:{quality:80},rotate:null}}));
+const THUMB=240, BIG=1600;
+const PHOTOS=[];                                   // lista plana {key, p (proyecto), i (índice en proyecto)}
+PHOTO_PROJECTS.forEach(p=>p.keys.forEach((key,i)=>PHOTOS.push({key,p,i})));
+
+function setMode(m){
+  work.dataset.mode=m;
+  document.querySelectorAll('.modes a').forEach(a=>a.classList.toggle('on',a.dataset.mode===m));
+  if(m==='photo'){ hideStage(); closeMobile(); buildPhotos(); fitGrid(); }
+  else closeProject(true);
+}
+document.querySelectorAll('.modes a').forEach(a=>a.addEventListener('click',e=>{ e.preventDefault(); setMode(a.dataset.mode); }));
+setMode('movie');
+
+let phBuilt=false;
+const big=new Set();                               // grandes ya cargados (para que el hover sea instantáneo)
+function buildPhotos(){
+  if(phBuilt) return; phBuilt=true;
+  PHOTOS.forEach((ph_,k)=>{
+    const a=document.createElement('a'); a.href='#'; a.className='pht'; a.dataset.k=k; a.dataset.p=ph_.p.n;
+    const im=new Image(); im.alt=''; im.decoding='async'; im.src=arena(ph_.key,THUMB);
+    a.appendChild(im); phGrid.appendChild(a); ph_.el=a;
+    if(!TOUCH){
+      a.addEventListener('mouseenter',()=>preview(ph_));
+      a.addEventListener('mouseleave',unpreview);
+    }
+    a.addEventListener('click',e=>{ e.preventDefault(); openProject(ph_.p, ph_.i); });
+  });
+  PHOTO_PROJECTS.forEach(p=>{
+    const r=document.createElement('a'); r.href='#'; r.className='ix'; r.dataset.p=p.n; p.row=r;
+    r.innerHTML=`<span class="xn">${p.n}</span><span class="xt">${p.title}</span><span class="xy">${p.type}</span>`;
+    phIndex.appendChild(r);
+    if(!TOUCH){
+      r.addEventListener('mouseenter',()=>{ highlight(p); preview(PHOTOS.find(x=>x.p===p),true); });
+      r.addEventListener('mouseleave',()=>{ highlight(null); unpreview(); });
+    }
+    r.addEventListener('click',e=>{ e.preventDefault(); openProject(p,0); });
+  });
+  layoutPhoto();
+  if(!TOUCH) setTimeout(preloadBig,1200);
+}
+function highlight(p){
+  ph.classList.toggle('dim',!!p);
+  PHOTOS.forEach(x=>x.el.classList.toggle('hl',!!p && x.p===p));
+}
+function preview(x,keepDim){
+  const url=arena(x.key,BIG);
+  phPrevImg.src = big.has(url) ? url : arena(x.key,THUMB);   // instantáneo: miniatura ya cargada, y en cuanto llega, la grande
+  if(!big.has(url)){ const im=new Image(); im.onload=()=>{ big.add(url); if(phPrev.dataset.cur===url) phPrevImg.src=url; }; im.src=url; }
+  phPrev.dataset.cur=url; phPrev.classList.add('on');
+  PHOTO_PROJECTS.forEach(p=>p.row&&p.row.classList.toggle('on',p===x.p));
+}
+function unpreview(){ phPrev.classList.remove('on'); phPrev.dataset.cur=''; PHOTO_PROJECTS.forEach(p=>p.row&&p.row.classList.remove('on')); }
+function preloadBig(){                              // precarga las grandes de una en una, sin saturar
+  let i=0; const next=()=>{ if(i>=PHOTOS.length||work.dataset.mode!=='photo'&&i>0) return;
+    const url=arena(PHOTOS[i++].key,BIG); if(big.has(url)) return next();
+    const im=new Image(); im.onload=()=>{ big.add(url); setTimeout(next,60); }; im.onerror=()=>setTimeout(next,60); im.src=url; };
+  next();
+}
+
+/* el grid ocupa la mitad derecha: calcula columnas para que quepan TODAS sin scroll */
+function fitGrid(){
+  if(!phBuilt) return;
+  const r=phGrid.getBoundingClientRect(); const W=r.width, H=r.height, N=PHOTOS.length, g=6, A=4/5;
+  let best=null;
+  for(let c=1;c<=N;c++){
+    const rows=Math.ceil(N/c);
+    let w=(W-(c-1)*g)/c; const hNeed=rows*(w/A)+(rows-1)*g;
+    if(hNeed>H) w=Math.min(w,((H-(rows-1)*g)/rows)*A);
+    if(w<=0) continue;
+    if(!best||w>best.w) best={c,w};
+  }
+  phGrid.style.gridTemplateColumns=`repeat(${best.c}, ${Math.floor(best.w)}px)`;
+}
+function layoutPhoto(){
+  if(!phBuilt) return;
+  const b=ph.querySelector('.ph-bottom').getBoundingClientRect();
+  ph.style.setProperty('--prevBottom',(innerHeight-b.top+28)+'px');
+  if(innerWidth>760) fitGrid(); else phGrid.style.gridTemplateColumns='';
+}
+addEventListener('resize',()=>{ if(work.dataset.mode==='photo') layoutPhoto(); });
+
+/* proyecto: tira horizontal en grande; ← Back (o Esc / atrás del navegador) vuelve al grid */
+let curProj=null;
+function openProject(p,start){
+  curProj=p; unpreview(); highlight(null);
+  phStrip.innerHTML='';
+  p.keys.forEach((key,i)=>{
+    const im=new Image(); im.alt=''; im.decoding='async'; im.dataset.i=i;
+    im.src=arena(key,BIG);
+    im.addEventListener('click',()=>scrollToImg(Math.min(i+1,p.keys.length-1)));
+    im.addEventListener('load',counter);
+    phStrip.appendChild(im);
+  });
+  ppT.textContent=p.title; ppTy.textContent=p.type;
+  ph.classList.add('proj');
+  try{ history.pushState({ph:1},''); }catch(e){}
+  phStrip.scrollLeft=0;
+  const target=phStrip.children[start];
+  const go_=()=>{ if(target) phStrip.scrollLeft=target.offsetLeft-phStrip.firstElementChild.offsetLeft; counter(); };
+  if(start>0){ // esperar a que las anteriores tengan ancho para colocar bien la foto clicada
+    Promise.all([...phStrip.children].slice(0,start).map(im=>im.complete?1:new Promise(r=>{im.onload=im.onerror=r;}))).then(go_);
+  }
+  counter();
+}
+function scrollToImg(i){ const im=phStrip.children[i]; if(im) phStrip.scrollTo({left:im.offsetLeft-phStrip.firstElementChild.offsetLeft,behavior:'smooth'}); }
+function curIdx(){ const x=phStrip.scrollLeft; let k=0; [...phStrip.children].forEach((im,i)=>{ if(im.offsetLeft-phStrip.firstElementChild.offsetLeft<=x+40) k=i; }); return k; }
+function counter(){ if(!curProj) return; const k=curIdx(); ppN.textContent=`(${String(k+1).padStart(2,'0')} / ${String(curProj.keys.length).padStart(2,'0')})`;
+  const end=phStrip.scrollLeft+phStrip.clientWidth>=phStrip.scrollWidth-4;
+  document.getElementById('ppPrev').classList.toggle('off',phStrip.scrollLeft<=2);
+  document.getElementById('ppNext').classList.toggle('off',end||k>=curProj.keys.length-1); }
+document.getElementById('ppPrev').addEventListener('click',e=>{ e.preventDefault(); if(curProj) scrollToImg(Math.max(curIdx()-1,0)); });
+document.getElementById('ppNext').addEventListener('click',e=>{ e.preventDefault(); if(curProj) scrollToImg(Math.min(curIdx()+1,curProj.keys.length-1)); });
+phStrip.addEventListener('scroll',counter,{passive:true});
+phStrip.addEventListener('wheel',e=>{ if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){ phStrip.scrollLeft+=e.deltaY; e.preventDefault(); } },{passive:false});
+function closeProject(silent){
+  if(!ph.classList.contains('proj')) return;
+  ph.classList.remove('proj'); curProj=null; phStrip.innerHTML='';
+  if(!silent) layoutPhoto();
+}
+document.getElementById('phBack').addEventListener('click',e=>{
+  e.preventDefault();
+  if(history.state && history.state.ph) history.back(); else closeProject();
+});
+addEventListener('popstate',()=>{ if(ph.classList.contains('proj')) closeProject(); });
+addEventListener('keydown',e=>{
+  if(!curProj) return;
+  if(e.key==='Escape'){ document.getElementById('phBack').click(); }
+  if(e.key==='ArrowRight'){ scrollToImg(Math.min(curIdx()+1,curProj.keys.length-1)); e.preventDefault(); }
+  if(e.key==='ArrowLeft'){ scrollToImg(Math.max(curIdx()-1,0)); e.preventDefault(); }
+});
 
 /* ---------- DRAWING CROSSHAIR + FADING PIXEL TRAIL (3s) ---------- */
 (function(){
