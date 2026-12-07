@@ -167,7 +167,7 @@
     display:grid; gap:6px; align-content:start; justify-content:end}
   .pht{display:block; aspect-ratio:4/5; overflow:hidden; background:#eee; position:relative}
   .pht img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block;
-    filter:grayscale(1) contrast(1.04)}
+    filter:grayscale(1) contrast(.86) brightness(1.07)}      /* negros lavados */
   #ph.dim .pht{opacity:.22}
   #ph.dim .pht.hl{opacity:1}
   #phPrev{position:absolute; left:var(--pad); top:var(--top); right:calc(50% + var(--pad)); bottom:var(--prevBottom,260px);
@@ -200,11 +200,70 @@
   .pp-nav a{color:#000; text-decoration:none; font-size:calc(16px * var(--k,1)); padding:2px 4px}
   .pp-nav a:hover{font-style:italic}
   .pp-nav a.off{opacity:.2; pointer-events:none}
-  @media (max-width:760px){                     /* provisional hasta hacer el responsive */
-    #ph{overflow-y:auto}
-    #phGrid{position:static; margin:var(--top) var(--pad) 0; grid-template-columns:repeat(8,minmax(0,1fr)); justify-content:stretch; gap:4px}
-    #phPrev{display:none}
-    #ph .ph-bottom{position:static; width:auto; margin:28px var(--pad) var(--pad)}
+  #phCap, .dr-btn{display:none}
+
+  /* =====================  MÓVIL (≤ 760 px)  =====================
+     mitad de arriba: miniaturas con scroll lateral · mitad de abajo: preview
+     abajo a la izquierda: "Projects" despliega la lista desde abajo            */
+  @media (max-width:760px){
+    #work{--pad:20px; --top:66px; --mid:calc(50% + 6px); --barH:46px}
+    #work .wk-head{position:absolute; top:var(--pad); left:var(--pad); right:var(--pad)}
+    #ph .wk-head{right:var(--pad)}
+
+    /* --- botón + cajón Projects (los dos modos) --- */
+    .dr-btn{display:block; position:absolute; z-index:8; left:0; right:0; bottom:0;
+      padding:12px var(--pad) var(--pad); background:var(--paper);
+      font-style:italic; color:#000; text-decoration:none; font-size:13px}
+    #work .wk-bottom, #ph .ph-bottom{position:absolute; z-index:7; left:0; right:0; bottom:0; width:auto; margin:0;
+      background:var(--paper); border-top:1px solid rgba(0,0,0,.12);
+      padding:18px var(--pad) calc(var(--pad) + var(--barH) + 10px); max-height:72%; overflow-y:auto;
+      transform:translateY(101%); transition:transform 260ms cubic-bezier(.2,.7,.2,1); gap:16px}
+    #work.dr-open .wk-bottom, #ph.dr-open .ph-bottom{transform:none}
+    #work .index, #ph .index{max-width:none}
+    .ix{grid-template-columns:3ch minmax(0,1fr) auto; gap:12px; padding:5px 0; font-size:13px}
+    .ix .xn,.ix .xt{font-size:13px} .ix .xy{font-size:10.5px}
+
+    /* --- MOVIE --- */
+    #work .wk{padding:0; display:block; pointer-events:none}      /* deja tocar el vídeo de abajo */
+    #work .wk-head, #work .sheet, #work .wk-bottom, #work .wk .dr-btn{pointer-events:auto}
+    #work .wk-top{display:block}
+    #work .caption{display:none}
+    #work .sheet{position:absolute; left:0; right:0; top:var(--top); height:calc(var(--mid) - var(--top) - 10px);
+      max-width:none; padding:0 var(--pad); display:grid; grid-auto-flow:column; grid-template-rows:repeat(3,auto);
+      grid-template-columns:none; grid-auto-columns:var(--mcol,27vw); gap:8px 8px; align-content:start;
+      overflow-x:auto; overflow-y:hidden; scrollbar-width:none}
+    #work .sheet::-webkit-scrollbar{display:none}
+    .thumb.sel .box video{filter:none}
+    .thumb.sel .box{border-color:#000}
+    #work.stage-on .wk{opacity:1}
+    #scrim{display:none}
+    #stage{top:var(--mid); bottom:calc(var(--pad) + var(--barH) + 54px); left:var(--pad); right:var(--pad); background:transparent}
+    #stage video{object-fit:contain; object-position:left top}
+    #pinfo{opacity:1; color:#000; text-shadow:none; left:var(--pad); right:var(--pad);
+      bottom:calc(var(--pad) + var(--barH) - 6px); max-width:none}
+    #pinfo .pt{font-size:12.5px} #pinfo .ps{font-size:10.5px}
+    #pinfo .ph{display:block; opacity:.5; margin-top:4px}
+    #tap, #mclose{display:none !important}
+
+    /* --- PHOTO --- */
+    #phGrid{left:0; right:0; top:var(--top); bottom:auto; height:calc(var(--mid) - var(--top) - 10px);
+      padding:0 var(--pad); grid-auto-flow:column; grid-template-columns:none; justify-content:start; align-content:start;
+      gap:5px; overflow-x:auto; overflow-y:hidden; scrollbar-width:none}
+    #phGrid::-webkit-scrollbar{display:none}
+    .pht.sel img{filter:none}
+    #phPrev{left:var(--pad); right:var(--pad); top:var(--mid); bottom:calc(var(--pad) + var(--barH) + 34px); pointer-events:auto}
+    #phPrev img{object-position:left top}
+    #phCap{display:block; position:absolute; left:var(--pad); right:var(--pad); bottom:calc(var(--pad) + var(--barH) - 6px); color:#000}
+    #phCap .ct{font-size:12.5px; font-weight:600; min-height:1em}
+    #phCap .ch{font-size:11px; font-style:italic; opacity:.5; margin-top:4px}
+    #ph.proj .dr-btn, #ph.proj #phCap{display:none}
+
+    /* proyecto en móvil: fotos una debajo de otra, scroll vertical */
+    .pp-bar{top:calc(var(--pad) + 28px); bottom:auto; flex-wrap:wrap; gap:6px 14px; right:var(--pad)}
+    .pp-nav{display:none}
+    #phStrip{top:calc(var(--top) + 18px); bottom:0; flex-direction:column; gap:10px; overflow-x:hidden; overflow-y:auto;
+      padding:0 var(--pad) var(--pad)}
+    #phStrip img{width:100%; height:auto; min-width:0}
   }
 
   /* ---------- DRAWING CURSOR + PERMANENT INK ---------- */
@@ -260,6 +319,7 @@
         <div class="sheet" id="sheet"></div>
         <div class="caption">hover to preview, click to watch.</div>
       </div>
+      <a href="#" class="dr-btn">Projects</a>
       <div class="wk-bottom">
         <div class="index" id="index"></div>
         <a href="#" class="wk-info" data-go="contact">INFO →</a>
@@ -276,6 +336,8 @@
         <nav class="modes"><a href="#" data-mode="movie">Movie</a><span class="sep">·</span><a href="#" data-mode="photo">Photo</a></nav>
       </div>
       <div id="phPrev"><img id="phPrevImg" alt=""></div>
+      <div id="phCap"><div class="ct"></div><div class="ch">tap a photo</div></div>
+      <a href="#" class="dr-btn">Projects</a>
       <div id="phGrid"></div>
       <div class="ph-bottom">
         <div class="index" id="phIndex"></div>
@@ -358,6 +420,7 @@ const PROJECTS = [
 
 /* ---------- ROUTER ---------- */
 const TOUCH=matchMedia('(hover: none)').matches;   // móvil / tablet
+const MOB=()=>matchMedia('(max-width:760px)').matches;   // layout de móvil
 document.querySelectorAll('[data-go]').forEach(el=>{
   el.addEventListener('click',e=>{
     e.preventDefault();
@@ -372,6 +435,7 @@ function go(view){
   document.body.classList.remove('reel-on');
   if(typeof closeMobile==='function' && view!=='work') closeMobile();
   if(view==='work' && !primed){ primeThumbs(); primed=true; }
+  if(view==='work' && typeof layoutMovieMobile==='function') requestAnimationFrame(layoutMovieMobile);
 }
 
 /* landing WORK hover -> showreel */
@@ -417,8 +481,9 @@ PROJECTS.forEach(p=>{
   r.innerHTML=`<span class="xn">${p.n}</span><span class="xt">${p.title}</span><span class="xy">${p.type}</span>`;
   index.appendChild(r);
 
+  p.thumbEl=t;
   if(TOUCH){
-    const open=e=>{ e.preventDefault(); openMobile(p); };
+    const open=e=>{ e.preventDefault(); if(MOB()) pickMovie(p, e.currentTarget===r); else openMobile(p); };
     t.addEventListener('click',open); r.addEventListener('click',open);
   }else{
     const enter=()=>showStage(p);
@@ -428,10 +493,22 @@ PROJECTS.forEach(p=>{
   }
 });
 
-/* móvil: el primer tap abre el vídeo, el segundo abre el link */
+/* móvil (layout ≤760): el vídeo se ve en la mitad de abajo; 2º tap en la misma miniatura o en el vídeo = link */
+function pickMovie(p, fromList){
+  if(mcur===p && !fromList){ window.open(p.watch,'_blank','noopener'); return; }
+  mcur=p; showStage(p);
+  PROJECTS.forEach(x=>x.thumbEl.classList.toggle('sel',x===p));
+  pinfo.querySelector('.ph').textContent='tap again to watch';
+  if(fromList){ closeDrawers(); p.thumbEl.scrollIntoView({block:'nearest',inline:'center'}); }
+}
+document.getElementById('stage').addEventListener('click',()=>{ if(MOB() && mcur) window.open(mcur.watch,'_blank','noopener'); });
+
+/* tablet: el primer tap abre el vídeo, el segundo abre el link */
 let mcur=null;
 function openMobile(p){ mcur=p; showStage(p); work.classList.add('m-open'); try{ history.pushState({m:1},''); }catch(e){} }
-function closeMobile(){ mcur=null; work.classList.remove('m-open'); hideStage(); }
+function closeMobile(){ mcur=null; work.classList.remove('m-open'); hideStage();
+  PROJECTS.forEach(x=>x.thumbEl&&x.thumbEl.classList.remove('sel'));
+  if(MOB()){ pinfoT.textContent=''; pinfoS.textContent=''; pinfo.querySelector('.ph').textContent='tap a thumbnail'; } }
 document.getElementById('tap').addEventListener('click',()=>{ if(mcur) window.open(mcur.watch,'_blank','noopener'); });
 document.getElementById('mclose').addEventListener('click',e=>{
   e.preventDefault(); e.stopPropagation();
@@ -477,7 +554,33 @@ function primeThumbs(){
   });
 }
 
+/* orden del grid (independiente del orden de proyectos) y fotos que hay que girar */
+const PHOTO_GRID = ["53985910/original_42c15666b1ff1587d9e1145cc79c895a.jpg","53985895/original_b39300a4b580a0eb6819c4b85794d4ac.jpg","53985906/original_564100662814cec8601536427e49816e.jpg","53985897/original_e4454102bb7a8b0d3650e6e0cdf35200.jpg","53985905/original_5d2198f19dbce83b55d52aa15631e342.jpg","53985900/original_0853213e1e488cc450c4181230060477.jpg","53985902/original_99e34b3d442e3ca33efebe0bfd4734c3.jpg","53985894/original_d1a9dc2ed9b4504309b54eb4f2b116b5.jpg","53985908/original_bc4f3349f9788850f3eba9dfe2c90ee9.jpg","53985904/original_cd8496ad722aa0861a77dfd0ce3a2ebb.jpg","53985907/original_8cc84d15e708ad81ace4949b8e348515.jpg","53985909/original_7ddd81cb42d3327ec806318926decbe6.jpg","53985898/original_2ac022241e8654558ac1e93f4ddeaca6.jpg","53985871/original_8ad9afe1deecf5f22c58310c3c069cf6.jpg","53985870/original_945e05fc88c7c59b2ab2f53922019d94.jpg","53985865/original_3b234e195f44ed10f4e20fb60cb45f75.jpg","53985864/original_97d7cc30987525ddde2e00a7c30eeae2.jpg","53985861/original_f03ae0796be5657fe06258555237b114.jpg","53985869/original_f69a39dc7a421f204b90b280fccf60da.jpg","53985867/original_e5c9d34121e6b41b3ffca5b8958abc6a.jpg","53985866/original_9668bfa97825e36ba167c7eef353d7fa.jpg","53985863/original_21d26c1e73371648c6f9197951943fcd.jpg","53985868/original_64ec085c3641dc97d703987a7f9518b7.jpg","53985862/original_21fa8cb88e1d893c1216d715ae68768c.jpg","53986230/original_a857054e86853bce5b2650181999915a.jpg","53986228/original_169b1e3b781a701e213e68915b8929cc.jpg","53986232/original_51b48caf21b07d78bd7b5c6538c2fb91.jpg","53986229/original_570fb86e09fa2d2d0e05cc028ff01f22.jpg","53986227/original_04d43bca23162519a992dd18d6ce61a9.jpg","53986231/original_fbd888e54a48f28cc33c6b297b3fcc4e.jpg","53987811/original_045b675083aa8cdc50e67b2979aabe05.jpg","53986240/original_49c9505b05b80544b6ec71c3405e0254.jpg","53986239/original_6106f735173a48c8c074cb4c998f6798.jpg","53986238/original_2150265a9b1a4db7e60e7aed00ed8152.jpg","53986024/original_f585099aa646cd79863ef481af412ae2.jpg","53986278/original_bd20cd4838450f822a82a7f217e945fd.jpg","53986274/original_d881839cf1ce5b971f0a0fca5e25bcc0.jpg","53986275/original_baef7825f0678f5b76379866bd639a28.jpg","53986277/original_e519718f91bd4dbf12128738bee2eefe.jpg","53986007/original_1e2ac22d6e53e1187d92e63f5a835566.jpg","53986008/original_940daf79973c87625df2ef3cb6baa9d5.jpg","53986003/original_efa6230c5da80da2b250ccb64a6a7838.jpg","53986005/original_2b511df4701aaf839d7cf73dda9dc5e6.jpg","53986004/original_38c2c8d47f4b7bbf690a87af194e8bfd.jpg","53986009/original_188be8505d468479bbad7521d2d2cba1.jpg","53986010/original_9173da9c10d1d555821e3a1eb80f2ba7.jpg","53986012/original_a16bc4008a64660cffea806347cc725a.jpg","53986006/original_e725d7d02da51dc04c5476fae62de79d.jpg","53986002/original_67625107011ef6e98f3e12e0d6ade552.jpg","53986011/original_37f5c5eec5013cd595a8e1c0d8963749.jpg","53985924/original_884f197e6d0b079e574906dfba1b4d6c.jpg","53985918/original_4cb00bca2939ea750193bf7c174f4f49.jpg","53985923/original_b1409e49efed3c9666e2054fc32e2646.jpg","53985917/original_8f5b055984a0a036c6235d2843559d35.jpg","53985920/original_38adb7179fd1d170a4a28ba1075c0189.jpg","53985914/original_5f996516cbb02d8fd2d15a3af4b85476.jpg","53985915/original_df741f60f8cae8f2f30e620b7ad26217.jpg","53985922/original_fbaf528c9139453b0cb278a77463e164.jpg","53985921/original_13b1415d1165a57c9fc5286779a082fa.jpg","53985919/original_18e36101b4acb584ae1f71f5b1dd6ba6.jpg","53985913/original_2077d192e544b61a77a57b005808d4d2.jpg","53985916/original_7eaa9e695816fb9dd6c57e78918d44d9.jpg","53985925/original_6768850da29bcef3de235a87cd83c210.jpg","53985933/original_f7f51065e25ccb43aefd47c5248a807b.jpg","53987810/original_a0348a513efb873ea3225db35dae4cf6.jpg","53985932/original_b9adf5cdd495c0e1e98e00a374b54836.jpg","53985934/original_cacaecb18951007705c337b3d80a71e7.jpg","53985935/original_6c6eba8eff8cf891bb622bb1d17c15f0.jpg","53987809/original_7c4f174fcf146e54fc6ccad8b923e88e.jpg","53985931/original_a3999d170f52bbea209359c343f83810.jpg","53985936/original_a584663fc7b1c4ad4efd99bb422d262f.jpg","53985994/original_cd442ebc186c1093e9a084786b38eb64.jpg","53985990/original_9d36d859a9b6961b052ad83ae41cfafd.jpg","53985989/original_9fd3bad0a7b8214845b19c8a8145d2ab.jpg","53985993/original_89932fe86ea6f7d39fea5c3237a2dfc8.jpg","53985998/original_45119e0338e8307b942f169a0a20a7aa.jpg","53985997/original_fb2820eba4f292841da3fa1c3599d9ca.jpg","53985992/original_91c0ebf0bab8701e8181232611e7cae4.jpg","53985996/original_1129eb3273ee33de9196d1ebed748c4d.jpg","53985991/original_fa70afc3515c4b76c247bd0b968d7f1a.jpg","53985999/original_932b963f728e55fd973f3f4f126d5300.jpg","53985988/original_9c17618e05f9e29601bcb973405028cd.jpg","53985995/original_17a59054ef7de469e31ef2a89486836a.jpg","53986286/original_875459a2081803a85e0b346748ee76a9.jpg","53986287/original_9339fcea60bed651a4e70a80e8bde22b.jpg","53986288/original_e2613c2176738e3ad6f9ee2ea67fe0f8.jpg","53986268/original_5eaece0f5374e7ae5bdcfdca4ab2b50b.jpg","53986266/original_951b1d7f7248eb19102a0e74802bb8cd.jpg","53986064/original_2b1b5a528c3f812049d411ad214c9332.jpg","53986065/original_a125c752527f41ced432fffc1db3efa6.jpg","53986066/original_850f92c8eed2f829c1f6da2c53bb95fa.jpg","53986060/original_79ebc47a23fda63417ae459031139a66.jpg","53986062/original_af629918ef30ee1ce7fa4024eec6aad0.jpg","53986068/original_d0c38d082cf95399f53ba212fe6d44ab.jpg","53986057/original_815221bafd778e843acf7b7994dcfd47.jpg","53986056/original_52dede613f6af70f9ed4b07b98d2f9d3.jpg","53986067/original_8fb69cd34f6502d598f75238036c2dab.jpg","53986061/original_7a37127b7b93e0ab9a47d1f2b43ed3e0.jpg","53986058/original_89f660218103a04cfb5299e6231f9403.jpg","53986063/original_3338a67cd9d9a272669fd6f74a142da5.jpg","53987808/original_b3753f0796aed360721feaa1a72b9e0f.jpg","53986315/original_a120a1748a412c1eecf507dea5686b33.jpg","53986301/original_dd6754f29c5edf36063cc56d97e65de7.jpg","53986302/original_76d756d2c4e7b259111f103f3e110fd0.jpg","53986297/original_4f27b824a66a2ba3dd507856deeac97b.jpg","53986300/original_c6cda43438d96613d5a6208cf892d548.jpg","53986298/original_8a7abca652dbea70a14ca22ecf0118d0.jpg","53986299/original_35d9468613a05765ac70cb9bc2da669f.jpg","53986296/original_1a7734a770cf2c9652dc403697e077e6.jpg","53986292/original_a752234483e1218ec9aec59609d09a7b.jpg","53986294/original_c188caca67f81fcac6bf37b52d9df825.jpg","53986295/original_6a8a5f47ed650dd902505c23341b83e1.jpg","53986293/original_94ad32b8edaa5423c648fa5add3487f4.jpg","53986028/original_e28acd2feaed9b2a4a1b951097318c6e.jpg","53986030/original_e2ebcc564d610969f23c8a342591f5a5.jpg","53986026/original_51a71dcf255bf750f6fd21177cf728f6.jpg","53986027/original_49da84240cf848a47fdd24281ce4bf6e.jpg","53986309/original_0d27e1c8ea32765b098ec0107736e9d8.jpg","53986307/original_d0ab81d33d83d07f185bdbd5057a5f35.jpg","53986306/original_6a10964c8bd41cad6d2981a3f41e046b.jpg","53986311/original_fa3a195e514a56983776a3fa86f275eb.jpg","53986312/original_2a0edcfda1ff9bf0cafe7a0ad7d0d7cd.jpg","53986308/original_685a7afbda03958caec7ae3821e6371b.jpg","53986310/original_b63f9fb114f774c288605bc7d1c2aacb.jpg","53985899/original_18ecabf18b48fe2a60fb52c930eb5645.jpg","53985896/original_ddc06d018055629530d69fabdbbd12b3.jpg","53985903/original_b2ac675a33bed8fbce5db121607a5c62.jpg"];
+const PHOTO_ROTATE = {'53985908/original_bc4f3349f9788850f3eba9dfe2c90ee9.jpg':90};
 const PHOTO_PROJECTS = [{"n": "01","title": "EUS x MÓNACO","type": "EDITORIAL","keys": ["53985910/original_42c15666b1ff1587d9e1145cc79c895a.jpg","53985895/original_b39300a4b580a0eb6819c4b85794d4ac.jpg","53985906/original_564100662814cec8601536427e49816e.jpg","53985907/original_8cc84d15e708ad81ace4949b8e348515.jpg","53985904/original_cd8496ad722aa0861a77dfd0ce3a2ebb.jpg","53985897/original_e4454102bb7a8b0d3650e6e0cdf35200.jpg","53985899/original_18ecabf18b48fe2a60fb52c930eb5645.jpg","53985900/original_0853213e1e488cc450c4181230060477.jpg","53985896/original_ddc06d018055629530d69fabdbbd12b3.jpg","53985905/original_5d2198f19dbce83b55d52aa15631e342.jpg","53985903/original_b2ac675a33bed8fbce5db121607a5c62.jpg","53985902/original_99e34b3d442e3ca33efebe0bfd4734c3.jpg","53985908/original_bc4f3349f9788850f3eba9dfe2c90ee9.jpg","53985894/original_d1a9dc2ed9b4504309b54eb4f2b116b5.jpg","53985898/original_2ac022241e8654558ac1e93f4ddeaca6.jpg","53985909/original_7ddd81cb42d3327ec806318926decbe6.jpg"]},{"n": "02","title": "A.CHAL x HIGHXTAR","type": "ISSUE #05","keys": ["53985871/original_8ad9afe1deecf5f22c58310c3c069cf6.jpg","53985870/original_945e05fc88c7c59b2ab2f53922019d94.jpg","53985864/original_97d7cc30987525ddde2e00a7c30eeae2.jpg","53985865/original_3b234e195f44ed10f4e20fb60cb45f75.jpg","53985869/original_f69a39dc7a421f204b90b280fccf60da.jpg","53985861/original_f03ae0796be5657fe06258555237b114.jpg","53985867/original_e5c9d34121e6b41b3ffca5b8958abc6a.jpg","53985866/original_9668bfa97825e36ba167c7eef353d7fa.jpg","53985863/original_21d26c1e73371648c6f9197951943fcd.jpg","53985868/original_64ec085c3641dc97d703987a7f9518b7.jpg","53985862/original_21fa8cb88e1d893c1216d715ae68768c.jpg"]},{"n": "03","title": "MISHA","type": "TEST","keys": ["53986232/original_51b48caf21b07d78bd7b5c6538c2fb91.jpg","53986228/original_169b1e3b781a701e213e68915b8929cc.jpg","53986231/original_fbd888e54a48f28cc33c6b297b3fcc4e.jpg","53986227/original_04d43bca23162519a992dd18d6ce61a9.jpg","53986230/original_a857054e86853bce5b2650181999915a.jpg","53986229/original_570fb86e09fa2d2d0e05cc028ff01f22.jpg"]},{"n": "04","title": "FCB x NIKE — 3rd Kit","type": "CAMPAIGN","keys": ["53986238/original_2150265a9b1a4db7e60e7aed00ed8152.jpg","53986240/original_49c9505b05b80544b6ec71c3405e0254.jpg","53987811/original_045b675083aa8cdc50e67b2979aabe05.jpg","53986239/original_6106f735173a48c8c074cb4c998f6798.jpg"]},{"n": "05","title": "MARIA ARNAL — \"TicTac\"","type": "MUSIC VIDEO","keys": ["53986024/original_f585099aa646cd79863ef481af412ae2.jpg"]},{"n": "06","title": "OUINETA x TAPAS MAGAZINE","type": "EDITORIAL","keys": ["53986274/original_d881839cf1ce5b971f0a0fca5e25bcc0.jpg","53986278/original_bd20cd4838450f822a82a7f217e945fd.jpg","53986277/original_e519718f91bd4dbf12128738bee2eefe.jpg","53986275/original_baef7825f0678f5b76379866bd639a28.jpg"]},{"n": "07","title": "GNG.LA — Mesh Drop","type": "CAMPAIGN","keys": ["53986003/original_efa6230c5da80da2b250ccb64a6a7838.jpg","53986007/original_1e2ac22d6e53e1187d92e63f5a835566.jpg","53986008/original_940daf79973c87625df2ef3cb6baa9d5.jpg","53986006/original_e725d7d02da51dc04c5476fae62de79d.jpg","53986012/original_a16bc4008a64660cffea806347cc725a.jpg","53986005/original_2b511df4701aaf839d7cf73dda9dc5e6.jpg","53986002/original_67625107011ef6e98f3e12e0d6ade552.jpg","53986011/original_37f5c5eec5013cd595a8e1c0d8963749.jpg","53986010/original_9173da9c10d1d555821e3a1eb80f2ba7.jpg","53986009/original_188be8505d468479bbad7521d2d2cba1.jpg","53986004/original_38c2c8d47f4b7bbf690a87af194e8bfd.jpg"]},{"n": "08","title": "DECÉS","type": "EDITORIAL","keys": ["53985919/original_18e36101b4acb584ae1f71f5b1dd6ba6.jpg","53985922/original_fbaf528c9139453b0cb278a77463e164.jpg","53985921/original_13b1415d1165a57c9fc5286779a082fa.jpg","53985924/original_884f197e6d0b079e574906dfba1b4d6c.jpg","53985925/original_6768850da29bcef3de235a87cd83c210.jpg","53985918/original_4cb00bca2939ea750193bf7c174f4f49.jpg","53985923/original_b1409e49efed3c9666e2054fc32e2646.jpg","53985913/original_2077d192e544b61a77a57b005808d4d2.jpg","53985916/original_7eaa9e695816fb9dd6c57e78918d44d9.jpg","53985915/original_df741f60f8cae8f2f30e620b7ad26217.jpg","53985917/original_8f5b055984a0a036c6235d2843559d35.jpg","53985920/original_38adb7179fd1d170a4a28ba1075c0189.jpg","53985914/original_5f996516cbb02d8fd2d15a3af4b85476.jpg"]},{"n": "09","title": "CASTAWAY","type": "EDITORIAL","keys": ["53985933/original_f7f51065e25ccb43aefd47c5248a807b.jpg","53987809/original_7c4f174fcf146e54fc6ccad8b923e88e.jpg","53985935/original_6c6eba8eff8cf891bb622bb1d17c15f0.jpg","53987810/original_a0348a513efb873ea3225db35dae4cf6.jpg","53985932/original_b9adf5cdd495c0e1e98e00a374b54836.jpg","53985931/original_a3999d170f52bbea209359c343f83810.jpg","53985934/original_cacaecb18951007705c337b3d80a71e7.jpg","53985936/original_a584663fc7b1c4ad4efd99bb422d262f.jpg"]},{"n": "10","title": "GNG.LA — FW26","type": "CAMPAIGN","keys": ["53985994/original_cd442ebc186c1093e9a084786b38eb64.jpg","53985997/original_fb2820eba4f292841da3fa1c3599d9ca.jpg","53985996/original_1129eb3273ee33de9196d1ebed748c4d.jpg","53985990/original_9d36d859a9b6961b052ad83ae41cfafd.jpg","53985989/original_9fd3bad0a7b8214845b19c8a8145d2ab.jpg","53985993/original_89932fe86ea6f7d39fea5c3237a2dfc8.jpg","53985998/original_45119e0338e8307b942f169a0a20a7aa.jpg","53985999/original_932b963f728e55fd973f3f4f126d5300.jpg","53985988/original_9c17618e05f9e29601bcb973405028cd.jpg","53985992/original_91c0ebf0bab8701e8181232611e7cae4.jpg","53985991/original_fa70afc3515c4b76c247bd0b968d7f1a.jpg","53985995/original_17a59054ef7de469e31ef2a89486836a.jpg"]},{"n": "11","title": "STMZ x ATÓMICO!","type": "EDITORIAL","keys": ["53986287/original_9339fcea60bed651a4e70a80e8bde22b.jpg","53986286/original_875459a2081803a85e0b346748ee76a9.jpg","53986288/original_e2613c2176738e3ad6f9ee2ea67fe0f8.jpg"]},{"n": "12","title": "LA ESPAÑOLA — Naiara","type": "ALBUM COVER","keys": ["53986266/original_951b1d7f7248eb19102a0e74802bb8cd.jpg","53986268/original_5eaece0f5374e7ae5bdcfdca4ab2b50b.jpg"]},{"n": "13","title": "ME IBIZA","type": "CAMPAIGN","keys": ["53987808/original_b3753f0796aed360721feaa1a72b9e0f.jpg","53986057/original_815221bafd778e843acf7b7994dcfd47.jpg","53986065/original_a125c752527f41ced432fffc1db3efa6.jpg","53986064/original_2b1b5a528c3f812049d411ad214c9332.jpg","53986066/original_850f92c8eed2f829c1f6da2c53bb95fa.jpg","53986062/original_af629918ef30ee1ce7fa4024eec6aad0.jpg","53986060/original_79ebc47a23fda63417ae459031139a66.jpg","53986056/original_52dede613f6af70f9ed4b07b98d2f9d3.jpg","53986067/original_8fb69cd34f6502d598f75238036c2dab.jpg","53986061/original_7a37127b7b93e0ab9a47d1f2b43ed3e0.jpg","53986068/original_d0c38d082cf95399f53ba212fe6d44ab.jpg","53986058/original_89f660218103a04cfb5299e6231f9403.jpg","53986063/original_3338a67cd9d9a272669fd6f74a142da5.jpg"]},{"n": "14","title": "VESTOPAZZO — Bodegón","type": "","keys": ["53986315/original_a120a1748a412c1eecf507dea5686b33.jpg"]},{"n": "15","title": "CAMP","type": "EDITORIAL","keys": ["53986302/original_76d756d2c4e7b259111f103f3e110fd0.jpg","53986301/original_dd6754f29c5edf36063cc56d97e65de7.jpg","53986297/original_4f27b824a66a2ba3dd507856deeac97b.jpg","53986298/original_8a7abca652dbea70a14ca22ecf0118d0.jpg","53986300/original_c6cda43438d96613d5a6208cf892d548.jpg","53986299/original_35d9468613a05765ac70cb9bc2da669f.jpg","53986296/original_1a7734a770cf2c9652dc403697e077e6.jpg","53986294/original_c188caca67f81fcac6bf37b52d9df825.jpg","53986293/original_94ad32b8edaa5423c648fa5add3487f4.jpg","53986292/original_a752234483e1218ec9aec59609d09a7b.jpg","53986295/original_6a8a5f47ed650dd902505c23341b83e1.jpg"]},{"n": "16","title": "TOTS A LA TAULA","type": "CAMPAIGN","keys": ["53986028/original_e28acd2feaed9b2a4a1b951097318c6e.jpg","53986030/original_e2ebcc564d610969f23c8a342591f5a5.jpg","53986026/original_51a71dcf255bf750f6fd21177cf728f6.jpg","53986027/original_49da84240cf848a47fdd24281ce4bf6e.jpg"]},{"n": "17","title": "MISS ICONICA — Sita Abellan x MissBashfull","type": "MUSIC VIDEO","keys": ["53986309/original_0d27e1c8ea32765b098ec0107736e9d8.jpg","53986307/original_d0ab81d33d83d07f185bdbd5057a5f35.jpg","53986311/original_fa3a195e514a56983776a3fa86f275eb.jpg","53986306/original_6a10964c8bd41cad6d2981a3f41e046b.jpg","53986312/original_2a0edcfda1ff9bf0cafe7a0ad7d0d7cd.jpg","53986308/original_685a7afbda03958caec7ae3821e6371b.jpg","53986310/original_b63f9fb114f774c288605bc7d1c2aacb.jpg"]}];
+
+/* ---------- MOVIE en móvil: 3 filas de miniaturas que caben en la mitad de arriba ---------- */
+function layoutMovieMobile(){
+  if(!MOB()){ sheet.style.removeProperty('--mcol'); return; }
+  const H=sheet.clientHeight, gap=8, lab=(sheet.querySelector('.thumb .no')||{}).offsetHeight||12;
+  const rowH=(H-2*gap)/3, boxH=rowH-lab-5, w=Math.floor(boxH*4/3);
+  sheet.style.setProperty('--mcol', Math.max(60,w)+'px');
+}
+addEventListener('resize',layoutMovieMobile);
+
+/* ---------- CAJÓN "PROJECTS" (móvil) ---------- */
+function closeDrawers(){ ['work','ph'].forEach(id=>document.getElementById(id).classList.remove('dr-open'));
+  document.querySelectorAll('.dr-btn').forEach(b=>b.textContent='Projects'); }
+document.querySelectorAll('.dr-btn').forEach(b=>b.addEventListener('click',e=>{
+  e.preventDefault(); const host=b.closest('#ph')||document.getElementById('work');
+  const open=!host.classList.contains('dr-open'); closeDrawers();
+  if(open){ host.classList.add('dr-open'); b.textContent='Close'; }
+}));
+document.querySelectorAll('.wk-bottom, .ph-bottom').forEach(d=>{       // deslizar hacia abajo cierra
+  let y0=null;
+  d.addEventListener('touchstart',e=>{ y0=d.scrollTop<=0?e.touches[0].clientY:null; },{passive:true});
+  d.addEventListener('touchend',e=>{ if(y0!==null && e.changedTouches[0].clientY-y0>50) closeDrawers(); y0=null; },{passive:true});
+});
 
 /* ---------- ESCALA DEL TEXTO SEGÚN EL ANCHO ---------- */
 function setScale(){ const w=innerWidth; const k = w<=760 ? 1 : Math.min(1, Math.max(.8, w/1440));
@@ -493,7 +596,7 @@ const phPrevImg=document.getElementById('phPrevImg');
 const phStrip=document.getElementById('phStrip');
 const ppT=document.querySelector('.pp-t'), ppTy=document.querySelector('.pp-ty'), ppN=document.querySelector('.pp-n');
 const arena=(key,w)=>'https://images.are.na/'+btoa(JSON.stringify({bucket:'arena_images',key,
-  edits:{resize:{width:w,height:w,fit:'inside',withoutEnlargement:true},webp:{quality:80},jpeg:{quality:80},rotate:null}}));
+  edits:{resize:{width:w,height:w,fit:'inside',withoutEnlargement:true},webp:{quality:80},jpeg:{quality:80},rotate:PHOTO_ROTATE[key]||null}}));
 const THUMB=240, BIG=1600;
 const PHOTOS=[];                                   // lista plana {key, p (proyecto), i (índice en proyecto)}
 PHOTO_PROJECTS.forEach(p=>p.keys.forEach((key,i)=>PHOTOS.push({key,p,i})));
@@ -501,7 +604,9 @@ PHOTO_PROJECTS.forEach(p=>p.keys.forEach((key,i)=>PHOTOS.push({key,p,i})));
 function setMode(m){
   work.dataset.mode=m;
   document.querySelectorAll('.modes a').forEach(a=>a.classList.toggle('on',a.dataset.mode===m));
-  if(m==='photo'){ hideStage(); closeMobile(); buildPhotos(); fitGrid(); }
+  closeDrawers();
+  if(m==='movie') requestAnimationFrame(layoutMovieMobile);
+  if(m==='photo'){ hideStage(); closeMobile(); buildPhotos(); layoutPhoto(); }
   else closeProject(true);
 }
 document.querySelectorAll('.modes a').forEach(a=>a.addEventListener('click',e=>{ e.preventDefault(); setMode(a.dataset.mode); }));
@@ -511,7 +616,9 @@ let phBuilt=false;
 const big=new Set();                               // grandes ya cargados (para que el hover sea instantáneo)
 function buildPhotos(){
   if(phBuilt) return; phBuilt=true;
-  PHOTOS.forEach((ph_,k)=>{
+  const byKey=new Map(PHOTOS.map(x=>[x.key,x]));
+  const inGrid=PHOTO_GRID.filter(k=>byKey.has(k)).concat(PHOTOS.map(x=>x.key).filter(k=>!PHOTO_GRID.includes(k)));  // las no listadas, al final
+  inGrid.map(k=>byKey.get(k)).forEach((ph_,k)=>{
     const a=document.createElement('a'); a.href='#'; a.className='pht'; a.dataset.k=k; a.dataset.p=ph_.p.n;
     const im=new Image(); im.alt=''; im.decoding='async'; im.src=arena(ph_.key,THUMB);
     a.appendChild(im); phGrid.appendChild(a); ph_.el=a;
@@ -519,7 +626,9 @@ function buildPhotos(){
       a.addEventListener('mouseenter',()=>preview(ph_));
       a.addEventListener('mouseleave',unpreview);
     }
-    a.addEventListener('click',e=>{ e.preventDefault(); openProject(ph_.p, 0); });   // siempre desde la primera foto
+    a.addEventListener('click',e=>{ e.preventDefault();
+      if(MOB()){ if(phSel===ph_) openProject(ph_.p,0); else pickPhoto(ph_); return; }   // móvil: 1er tap preview, 2º abre
+      openProject(ph_.p, 0); });   // siempre desde la primera foto
   });
   PHOTO_PROJECTS.forEach(p=>{
     const r=document.createElement('a'); r.href='#'; r.className='ix'; r.dataset.p=p.n; p.row=r;
@@ -529,11 +638,19 @@ function buildPhotos(){
       r.addEventListener('mouseenter',()=>{ highlight(p); preview(PHOTOS.find(x=>x.p===p),true); });
       r.addEventListener('mouseleave',()=>{ highlight(null); unpreview(); });
     }
-    r.addEventListener('click',e=>{ e.preventDefault(); openProject(p,0); });
+    r.addEventListener('click',e=>{ e.preventDefault(); closeDrawers(); openProject(p,0); });
   });
   layoutPhoto();
   if(!TOUCH) setTimeout(preloadBig,1200);
 }
+let phSel=null;
+const phCapT=document.querySelector('#phCap .ct'), phCapH=document.querySelector('#phCap .ch');
+function pickPhoto(x){
+  phSel=x; preview(x);
+  PHOTOS.forEach(y=>y.el.classList.toggle('sel',y===x));
+  phCapT.textContent=x.p.title+(x.p.type?'  ·  '+x.p.type:''); phCapH.textContent='tap again to view';
+}
+phPrev.addEventListener('click',()=>{ if(MOB() && phSel) openProject(phSel.p,0); });
 function highlight(p){
   ph.classList.toggle('dim',!!p);
   PHOTOS.forEach(x=>x.el.classList.toggle('hl',!!p && x.p===p));
@@ -571,9 +688,13 @@ function layoutPhoto(){
   if(!phBuilt) return;
   const b=ph.querySelector('.ph-bottom').getBoundingClientRect();
   ph.style.setProperty('--prevBottom',(innerHeight-b.top+28)+'px');
-  if(innerWidth>760) fitGrid(); else phGrid.style.gridTemplateColumns='';
+  if(!MOB()){ phGrid.style.gridTemplateRows=''; phGrid.style.gridAutoColumns=''; fitGrid(); return; }
+  phGrid.style.gridTemplateColumns='';
+  const H=phGrid.clientHeight, g=5, rows=H>300?5:4, h=Math.floor((H-(rows-1)*g)/rows);
+  phGrid.style.gridTemplateRows=`repeat(${rows}, ${h}px)`; phGrid.style.gridAutoColumns=`${Math.floor(h*0.8)}px`;
 }
 addEventListener('resize',()=>{ if(work.dataset.mode==='photo') layoutPhoto(); });
+if(MOB()) closeMobile();   // texto inicial del preview de Movie
 
 /* proyecto: tira horizontal en grande; ← Back (o Esc / atrás del navegador) vuelve al grid */
 let curProj=null;
@@ -590,7 +711,7 @@ function openProject(p,start){
   ppT.textContent=p.title; ppTy.textContent=p.type;
   ph.classList.add('proj');
   try{ history.pushState({ph:1},''); }catch(e){}
-  phStrip.scrollLeft=0;
+  phStrip.scrollLeft=0; phStrip.scrollTop=0;
   const target=phStrip.children[start];
   const go_=()=>{ if(target) phStrip.scrollLeft=target.offsetLeft-phStrip.firstElementChild.offsetLeft; counter(); };
   if(start>0){ // esperar a que las anteriores tengan ancho para colocar bien la foto clicada
@@ -598,8 +719,8 @@ function openProject(p,start){
   }
   counter();
 }
-function scrollToImg(i){ const im=phStrip.children[i]; if(im) phStrip.scrollTo({left:im.offsetLeft-phStrip.firstElementChild.offsetLeft,behavior:'smooth'}); }
-function curIdx(){ const x=phStrip.scrollLeft; let k=0; [...phStrip.children].forEach((im,i)=>{ if(im.offsetLeft-phStrip.firstElementChild.offsetLeft<=x+40) k=i; }); return k; }
+function scrollToImg(i){ const im=phStrip.children[i]; if(!im) return; if(MOB()) phStrip.scrollTo({top:im.offsetTop-phStrip.firstElementChild.offsetTop,behavior:'smooth'}); else phStrip.scrollTo({left:im.offsetLeft-phStrip.firstElementChild.offsetLeft,behavior:'smooth'}); }
+function curIdx(){ const v=MOB(); const x=v?phStrip.scrollTop:phStrip.scrollLeft; let k=0; [...phStrip.children].forEach((im,i)=>{ const o=v?im.offsetTop-phStrip.firstElementChild.offsetTop:im.offsetLeft-phStrip.firstElementChild.offsetLeft; if(o<=x+(v?120:40)) k=i; }); return k; }
 function counter(){ if(!curProj) return; const k=curIdx(); ppN.textContent=`(${String(k+1).padStart(2,'0')} / ${String(curProj.keys.length).padStart(2,'0')})`;
   const end=phStrip.scrollLeft+phStrip.clientWidth>=phStrip.scrollWidth-4;
   document.getElementById('ppPrev').classList.toggle('off',phStrip.scrollLeft<=2);
@@ -607,7 +728,7 @@ function counter(){ if(!curProj) return; const k=curIdx(); ppN.textContent=`(${S
 document.getElementById('ppPrev').addEventListener('click',e=>{ e.preventDefault(); if(curProj) scrollToImg(Math.max(curIdx()-1,0)); });
 document.getElementById('ppNext').addEventListener('click',e=>{ e.preventDefault(); if(curProj) scrollToImg(Math.min(curIdx()+1,curProj.keys.length-1)); });
 phStrip.addEventListener('scroll',counter,{passive:true});
-phStrip.addEventListener('wheel',e=>{ if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){ phStrip.scrollLeft+=e.deltaY; e.preventDefault(); } },{passive:false});
+phStrip.addEventListener('wheel',e=>{ if(MOB()) return; if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){ phStrip.scrollLeft+=e.deltaY; e.preventDefault(); } },{passive:false});
 function closeProject(silent){
   if(!ph.classList.contains('proj')) return;
   ph.classList.remove('proj'); curProj=null; phStrip.innerHTML='';
