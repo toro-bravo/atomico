@@ -164,7 +164,7 @@
   #ph{position:absolute; inset:0; z-index:2; --pad:clamp(20px,3.2vw,40px); --top:calc(var(--pad) + 46px)}
   #ph .wk-head{position:absolute; top:var(--pad); left:var(--pad)}
   #phGrid{position:absolute; left:50%; right:var(--pad); top:var(--top); bottom:var(--pad);
-    display:grid; gap:6px; align-content:start; justify-content:end}
+    display:grid; gap:var(--pg,12px); align-content:start; justify-content:end}
   .pht{display:block; aspect-ratio:4/5; overflow:hidden; background:#eee; position:relative}
   .pht img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block;
     filter:grayscale(1) contrast(.86) brightness(1.07)}      /* negros lavados */
@@ -248,7 +248,7 @@
     /* --- PHOTO --- */
     #phGrid{left:0; right:0; top:var(--top); bottom:auto; height:calc(var(--mid) - var(--top) - 10px);
       padding:0 var(--pad); grid-auto-flow:column; grid-template-columns:none; justify-content:start; align-content:start;
-      gap:5px; overflow-x:auto; overflow-y:hidden; scrollbar-width:none}
+      gap:8px; overflow-x:auto; overflow-y:hidden; scrollbar-width:none}
     #phGrid::-webkit-scrollbar{display:none}
     .pht.sel img{filter:none}
     #phPrev{left:var(--pad); right:var(--pad); top:var(--mid); bottom:calc(var(--pad) + var(--barH) + 34px); pointer-events:auto}
@@ -673,7 +673,7 @@ function preloadBig(){                              // precarga las grandes de u
 /* el grid ocupa la mitad derecha: calcula columnas para que quepan TODAS sin scroll */
 function fitGrid(){
   if(!phBuilt) return;
-  const r=phGrid.getBoundingClientRect(); const W=r.width, H=r.height, N=PHOTOS.length, g=6, A=4/5;
+  const r=phGrid.getBoundingClientRect(); const W=r.width, H=r.height, N=PHOTOS.length, g=parseFloat(getComputedStyle(phGrid).rowGap)||12, A=4/5;
   let best=null;
   for(let c=1;c<=N;c++){
     const rows=Math.ceil(N/c);
@@ -690,7 +690,7 @@ function layoutPhoto(){
   ph.style.setProperty('--prevBottom',(innerHeight-b.top+28)+'px');
   if(!MOB()){ phGrid.style.gridTemplateRows=''; phGrid.style.gridAutoColumns=''; fitGrid(); return; }
   phGrid.style.gridTemplateColumns='';
-  const H=phGrid.clientHeight, g=5, rows=H>300?5:4, h=Math.floor((H-(rows-1)*g)/rows);
+  const H=phGrid.clientHeight, g=8, rows=H>300?5:4, h=Math.floor((H-(rows-1)*g)/rows);
   phGrid.style.gridTemplateRows=`repeat(${rows}, ${h}px)`; phGrid.style.gridAutoColumns=`${Math.floor(h*0.8)}px`;
 }
 addEventListener('resize',()=>{ if(work.dataset.mode==='photo') layoutPhoto(); });
